@@ -1,3 +1,7 @@
+<picture>
+    <img style="width:100%;" alt="My GitHub username, the name of the repository and part of the code used to solve the first Advent of Code puzzle ever created." src="/.github/assets/readme-banner-light.png" />
+</picture>
+
 # Advent of Code
 
 ## Authors
