@@ -23,6 +23,7 @@ def run_handler(args):
     DayImpl = aoc.core.solutions.load(year, day)
     i = DayImpl(input_service.get_input(year, day))
     i.parse_input()
+    print(f"***** Advent of Code {year}: day {day} *****")
     print(f"Part One: {i.part1()}\nPart Two: {i.part2()}")
 
 def new_handler(args):
