@@ -30,7 +30,7 @@ class Day03:
             for i, x in enumerate(y):
                 if "#" == x:
                     for k, nx in enumerate(y[i + 1:], i + 1):
-                        if "#" == nx and self.check_for_aligned_square(i, j, k):
+                        if "#" == nx and self.check_for_aligned_square(self.Tree(i, j), k):
                             num_squares += 1
         return num_squares
 
@@ -43,7 +43,7 @@ class Day03:
             for i, x in enumerate(y):
                 if "#" == x:
                     for k, nx in enumerate(y[i + 1:], i + 1):
-                        if "#" == nx and self.check_for_aligned_square(i, j, k):
+                        if "#" == nx and self.check_for_aligned_square(self.Tree(i, j), k):
                             num_squares += 1
                     for l, ny in enumerate(self.parsed_input[j + 1:], j + 1):
                         for k, nx in enumerate(ny):
@@ -52,12 +52,12 @@ class Day03:
                                 num_squares += 1
         return num_squares
 
-    def check_for_aligned_square(self, base_x: int, base_y: int, new_x: int) -> bool:
-        distance = new_x - base_x
+    def check_for_aligned_square(self, tree1: Tree, nx: int) -> bool:
+        distance = nx - tree1.x
         assert self.parsed_input is not None
-        return (base_y + distance < len(self.parsed_input)
-                and "#" == self.parsed_input[base_y + distance][base_x]
-                and "#" == self.parsed_input[base_y + distance][new_x])
+        return (tree1.y + distance < len(self.parsed_input)
+                and "#" == self.parsed_input[tree1.y + distance][tree1.x]
+                and "#" == self.parsed_input[tree1.y + distance][nx])
 
     def check_for_rotated_square(self, tree1: Tree, tree2: Tree) -> bool:
         distance_x = tree2.x - tree1.x
